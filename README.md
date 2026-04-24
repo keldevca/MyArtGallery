@@ -22,17 +22,17 @@ Ce dépôt est la **vitrine technique publique** du projet. Le code source compl
 ### Stack
 
 - **Front** — Angular 17, Three.js, GSAP, TypeScript
-- **Back** — Spring Boot 3, PostgreSQL, authentification JWT
-- **Infra** — Docker, reverse proxy avec CORS whitelist
+- **Back** — Spring Boot 3, PostgreSQL
+- **Infra** — Docker, reverse proxy
 - **Assets** — GLB compressés (Draco + textures WebP), EXR pour l'environnement HDR
 
 ### Challenges techniques résolus
 
 - **Détection device fiable** — desktop / tablette / téléphone, avec gestion d'iPadOS 13+ (masqué en Macintosh), Android tablette et orientation. Bascule entre scène 3D et galerie 2D sans recharger.
 - **Pipeline de shaders custom** pour les transitions image ↔ info d'œuvre (`ShaderMaterial` avec uniforms animés, offset et rotation par œuvre).
-- **Optimisation mobile** — `NearestFilter`, ombres désactivées, modèles GLB compressés Draco, textures WebP.
+- **Stratégie mobile** — remplacement complet de la scène 3D par une vidéo d'intro + un seul GLB (cadres) cloné pour chaque œuvre, plus vidéo par œuvre en overlay. Gestion de la perte de contexte WebGL et politiques d'autoplay Safari iOS.
 - **Refactor** — 7 000 lignes du composant `Scene3d` découpées en helpers autonomes (`navigation`, `artwork`, `loader`, `cursor`, `points`, `factories`).
-- **Sécurité** — CORS whitelist, JWT, secrets externalisés, Dependabot.
+- **Sécurité** — approche standard (authentification, contrôle d'origine, secrets hors dépôt, suivi des dépendances) ; détails non publiés.
 
 ### Architecture
 
@@ -41,7 +41,7 @@ graph LR
   B[Browser] --> A[Angular 17<br/>Scene3d / MobileGallery]
   A -->|HTTPS| API[Spring Boot 3<br/>REST API]
   API --> DB[(PostgreSQL)]
-  API -. JWT .-> A
+  API -. auth .-> A
 ```
 
 ### Extraits de code
@@ -50,7 +50,7 @@ Voir `code-samples/` — helpers extraits tels quels du projet, autonomes et doc
 
 ### Pourquoi le repo principal est privé
 
-Le code complet reste privé car il contient des œuvres originales et de la configuration spécifique à la production. Cette vitrine en présente l'architecture et des extraits représentatifs. La sécurité du projet repose sur CORS + JWT + secrets externalisés + Dependabot, indépendamment de la visibilité du repo — un repo privé n'est pas une stratégie de sécurité.
+Le code complet reste privé car il contient des œuvres originales et de la configuration spécifique à la production. Cette vitrine en présente l'architecture et des extraits représentatifs. Un repo privé n'est pas une stratégie de sécurité — la défense repose sur les mesures réellement mises en place, indépendamment de la visibilité du dépôt.
 
 ---
 
@@ -65,17 +65,17 @@ This repo is the **public technical showcase** of the project. The full source r
 ### Stack
 
 - **Frontend** — Angular 17, Three.js, GSAP, TypeScript
-- **Backend** — Spring Boot 3, PostgreSQL, JWT authentication
-- **Infra** — Docker, reverse proxy with CORS whitelist
+- **Backend** — Spring Boot 3, PostgreSQL
+- **Infra** — Docker, reverse proxy
 - **Assets** — Compressed GLB (Draco + WebP textures), EXR for HDR environment
 
 ### Technical highlights
 
 - **Reliable device detection** — desktop / tablet / phone, handling iPadOS 13+ (masked as Macintosh), Android tablets, and orientation. Switches between 3D scene and 2D gallery without a reload.
 - **Custom shader pipeline** for image ↔ artwork-info transitions (`ShaderMaterial` with animated uniforms, per-artwork offset and rotation).
-- **Mobile optimization** — `NearestFilter`, shadows disabled, Draco-compressed GLB, WebP textures.
+- **Mobile strategy** — the desktop 3D scene is fully replaced by an intro video + a single GLB (frames) cloned per artwork, plus a per-artwork video overlay. Handles WebGL context loss and Safari iOS autoplay policies.
 - **Refactor** — 7,000-line `Scene3d` component broken into standalone helpers (`navigation`, `artwork`, `loader`, `cursor`, `points`, `factories`).
-- **Security** — CORS whitelist, JWT, externalized secrets, Dependabot.
+- **Security** — standard approach (authentication, origin control, off-repo secrets, dependency monitoring); details not published.
 
 ### Architecture
 
@@ -87,10 +87,4 @@ See `code-samples/` — helpers extracted as-is from the project, standalone and
 
 ### Why is the main repo private?
 
-The full source remains private because it contains original artworks and production-specific configuration. This showcase presents the architecture and representative excerpts. Security relies on CORS + JWT + externalized secrets + Dependabot, regardless of repo visibility — a private repo is not a security strategy.
-
----
-
-## License
-
-MIT
+The full source remains private because it contains original artworks and production-
