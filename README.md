@@ -87,4 +87,10 @@ See `code-samples/` — helpers extracted as-is from the project, standalone and
 
 ### Why is the main repo private?
 
-The full source remains private because it contains original artworks and production-
+The full source remains private because it contains original artworks and production-specific configuration. This showcase presents the architecture and representative excerpts. A private repo is not a security strategy — defense relies on the actual measures in place, regardless of repo visibility.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).

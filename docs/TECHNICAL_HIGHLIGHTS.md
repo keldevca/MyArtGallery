@@ -127,4 +127,6 @@ Each helper is publishable as-is — see `code-samples/`.
 
 ### 5. Security approach
 
-Authentication on sensitive routes, 
+Authentication on sensitive routes, strict origin control, externalized secrets, automated dependency monitoring, and pre-publication checks. Exact mechanisms are intentionally not detailed here.
+
+A private repo is **not** a security strategy — defense relies on the actual measures in place, regardless of repo visibility.
