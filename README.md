@@ -93,4 +93,4 @@ The full source remains private because it contains original artworks and produc
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT
