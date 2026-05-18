@@ -1,4 +1,4 @@
-# MyArtGallery
+# MyArtGallery | [Nominated on Awwwards](https://www.awwwards.com/sites/my-art-gallery-portfolio)
 
 **Interactive 3D art portfolio** — Angular 17 · Three.js · GSAP · Spring Boot 3
 
